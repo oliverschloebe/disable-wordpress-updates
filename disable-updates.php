@@ -10,7 +10,7 @@
 Plugin Name: Disable All WordPress Updates
 Description: Disables the theme, plugin and core update checking, the related cronjobs and notification system.
 Plugin URI:  https://wordpress.org/plugins/disable-wordpress-updates/
-Version:     2.0.3
+Version:     2.0.4
 Author:      Oliver Schlöbe
 Author URI:  https://www.schloebe.de/
 Text Domain: disable-wordpress-updates
@@ -43,7 +43,7 @@ if ( ! defined( 'ABSPATH' ) ) {
 /**
  * Define the plugin version
  */
-const OSDWPUVERSION = "2.0.3";
+const OSDWPUVERSION = "2.0.4";
 
 
 add_action( 'init', 'osdwp_load_textdomain' );
@@ -208,8 +208,6 @@ class OS_Disable_WordPress_Updates {
 	 * @author 		wordpress@schloebe.de
 	 */
 	public function admin_init() {
-		if ( !function_exists("remove_action") ) return;
-
 		if ( current_user_can( 'update_core' ) ) {
 			add_action( 'admin_bar_menu', [__CLASS__, 'add_adminbar_items'], 100 );
 			add_action( 'admin_enqueue_scripts', [__CLASS__, 'admin_css_overrides'] );
@@ -451,11 +449,7 @@ class OS_Disable_WordPress_Updates {
 	 * @since 		1.6.0
 	 */
 	public static function last_checked_atm( $t ) {
-		if ( function_exists( 'wp_get_wp_version' ) ) {
-			$wp_version = wp_get_wp_version();
-		} else {
-			include ABSPATH . WPINC . '/version.php';
-		}
+		$wp_version = wp_get_wp_version();
 
 		$current = new stdClass;
 		$current->updates = [];

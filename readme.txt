@@ -2,8 +2,8 @@
 Contributors: Alphawolf
 Donate link: https://www.schloebe.de/donate/
 Tags: disable updates, update, theme, update control
-Requires at least: 3.8
-Tested up to: 7.1
+Requires at least: 6.7
+Tested up to: 7.2
 Requires PHP: 7.4
 Stable tag: trunk
 License: GPLv2 or later
@@ -54,6 +54,10 @@ None.
 
 
 == Changelog ==
+
+= 2.0.4 =
+* Minimum required WordPress version is now 6.7
+* WordPress 7.2 compatibility
 
 = 2.0.3 =
 * "Security Mode" fixes (thanks @jonkastonka)
